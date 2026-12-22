@@ -1,0 +1,33 @@
+# Standalone consumer, keeping Espresso's arkworks dependencies out of Akita.
+[workspace]
+resolver = "2"
+
+[package]
+name = "hyperplonk-akita"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99.1"
+publish = false
+
+[dependencies]
+akita-config = { path = "../../crates/akita-config" }
+akita-error = { path = "../../crates/akita-error" }
+akita-params = { path = "../../crates/akita-params" }
+akita-pcs = { path = "../../crates/akita-pcs" }
+akita-types = { path = "../../crates/akita-types" }
+akita-verifier = { path = "../../crates/akita-verifier" }
+arithmetic = { git = "https://github.com/EspressoSystems/hyperplonk", rev = "2a3b55c97ad8a5d6627108a2e7def2aeccb7f3b9" }
+subroutines = { git = "https://github.com/EspressoSystems/hyperplonk", rev = "2a3b55c97ad8a5d6627108a2e7def2aeccb7f3b9" }
+transcript = { git = "https://github.com/EspressoSystems/hyperplonk", rev = "2a3b55c97ad8a5d6627108a2e7def2aeccb7f3b9" }
+ark-ff = "0.4"
+ark-poly = "0.4"
+ark-serialize = "0.4"
+ark-std = "0.4"
+rayon = "1.10"
+
+[dev-dependencies]
+akita-planner = { path = "../../crates/akita-planner", features = [
+  "catalog-gen",
+] }
+ark-bls12-381 = "0.4"
+hyperplonk = { git = "https://github.com/EspressoSystems/hyperplonk", rev = "2a3b55c97ad8a5d6627108a2e7def2aeccb7f3b9" }

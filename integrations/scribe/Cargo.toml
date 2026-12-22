@@ -1,0 +1,17 @@
+# Run the original read/write prover without changing the vendor workspace.
+[workspace]
+resolver = "2"
+
+[package]
+name = "scribe-adjacent"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99.1"
+publish = false
+
+[dependencies]
+ark-bls12-381 = "0.5"
+ark-std = "0.5"
+mle = { path = "../../third_party/scribe-system/mle" }
+scribe = { path = "../../third_party/scribe-system/scribe-snark" }
+scribe-streams = { path = "../../third_party/scribe-system/streams" }
