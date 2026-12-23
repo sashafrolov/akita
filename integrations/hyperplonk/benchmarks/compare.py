@@ -46,7 +46,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path, help="path to the release compare example")
     parser.add_argument(
-        "--log-rows", type=int, nargs="+", choices=(14, 16, 19, 21, 22),
+        "--log-rows", type=int, nargs="+",
         default=[14, 16, 19],
     )
     parser.add_argument("--runs", type=int, default=5)

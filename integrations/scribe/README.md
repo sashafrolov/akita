@@ -1,5 +1,8 @@
 # Adjacent-row copies in Scribe
 
+Use [`./hp.sh run scribe`](../../bench_results/README.md#streaming-scribe)
+from `bench_results` to compare this streaming prover against Akita.
+
 This standalone experiment uses the [vendored Scribe snapshot](../../third_party/scribe-system/VENDOR.md)
 at upstream revision `bd1216220428fe7a6a1b9bf13c43ab977ccbd8c9`. The Akita
 repository records that tree in commit `00437f97072c57b77e8def55127676ae3823f8c2`.

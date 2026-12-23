@@ -2,6 +2,7 @@
 //! The comparison runner generates a local testing SRS in a separate process.
 #[path = "../../adjacent.rs"]
 mod adjacent;
+mod common;
 
 use akita_pcs::AkitaSerialize;
 use ark_bls12_381::{Bls12_381, Fr, G1Affine};
@@ -202,7 +203,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mode = args.next().ok_or("expected setup, kzg or akita")?;
     let n: usize = args.next().ok_or("expected log2(rows)")?.parse()?;
     let rows = akita_error::checked::pow2(n).ok_or("invalid row count")?;
-    if !matches!(n, 14 | 16 | 19 | 21 | 22) {
+    if !common::LOG_ROWS.contains(&n) {
         return Err("unsupported comparison size".into());
     }
     let srs_path = match mode.as_str() {

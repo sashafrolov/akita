@@ -1,5 +1,7 @@
 //! Generate the trusted HyperPlonk catalog offline. Reuse Akita's exact
 //! independent column profiles where available. Plan missing arities locally.
+mod common;
+
 use akita_config::{proof_optimized::fp128::Dense, CommitmentConfig, TrustedScheduleCatalog};
 use akita_error::AkitaError;
 use akita_params::{
@@ -25,7 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .collect::<Result<Vec<_>, _>>()?;
     let defaults = arities.is_empty();
     if defaults {
-        arities = vec![14, 16, 19, 21, 22];
+        arities = common::LOG_ROWS.to_vec();
     }
     arities.sort_unstable();
     arities.dedup();
@@ -65,7 +67,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             planner_cost: Default::default(),
         });
         let producer = PrecommittedProducer::from_config::<Dense>(profile)?;
-        // The two large benchmarks use only vanilla PLONK. Explicit arities
+        // The large benchmarks use only vanilla PLONK. Explicit arities
         // still request both gates, as in the original generator.
         let mut gates = vec![CustomizedGates::vanilla_plonk_gate()];
         if !defaults || n <= 19 {
@@ -95,5 +97,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         },
     )?;
     publish_artifact_outputs(output)?;
+    Ok(())
+}
+
+#[test]
+fn vanilla_catalog_covers_benchmark_sizes() -> Result<(), Box<dyn std::error::Error>> {
+    let catalog = TrustedScheduleCatalog::<Dense>::from_artifact_bytes(
+        include_bytes!("../schedules/hyperplonk.aks"),
+        ChunkedWitnessCfg::default_non_chunked(),
+    )?;
+    let claims = CustomizedGates::vanilla_plonk_gate().num_opening_claims()?;
+    for &n in common::LOG_ROWS {
+        let column = PolynomialGroupLayout::singleton(n);
+        let independent = catalog.resolve_key(&ScheduleLookupKey::single(column))?;
+        catalog.resolve_key(&ScheduleLookupKey {
+            root_accumulated_setup_prefix_len: 0,
+            final_group: column,
+            precommitteds: vec![independent.profiles().final_group; claims - 1],
+        })?;
+    }
     Ok(())
 }

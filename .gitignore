@@ -8,7 +8,11 @@
 
 profile_traces/
 
-bench_results/
+# Version the benchmark entry points, keeping local results and bundles out of Git.
+/bench_results/*
+!/bench_results/hp.sh
+!/bench_results/README.md
+!/bench_results/test_hp.py
 
 scripts/__pycache__/
 scripts/tests/__pycache__/

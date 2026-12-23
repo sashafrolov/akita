@@ -13,7 +13,7 @@ cargo run --locked --release --manifest-path integrations/hyperplonk/Cargo.toml 
 cargo test --locked --release --manifest-path integrations/hyperplonk/Cargo.toml
 ```
 
-The argument is the base-two logarithm of the row count (14, 16, 19, 21, or 22).
+The argument is the base-two logarithm of the row count (14, 16, or 19 through 26).
 The example uses the same mock circuit generator as the Espresso baseline
 in Scribe. The proving timer excludes circuit generation, setup,
 preprocessing, and verification.
@@ -21,6 +21,10 @@ The tests also exercise cross-column copy constraints and Espresso’s higher-de
 TurboPLONK gate.
 
 ## Compare with Espresso KZG
+
+For a resumable cluster sweep with adjacent-row wiring, see the
+[benchmark runner](../../bench_results/README.md). The Python runner below
+also records process memory and runs a warm-up before measuring.
 
 From the repository root on macOS or Linux, run
 
@@ -205,7 +209,7 @@ To rebuild this local catalog offline, run
 cargo run --locked --release --manifest-path integrations/hyperplonk/Cargo.toml --example schedules
 ```
 
-The default arities are 14, 16, 19, 21, and 22. Passing a list such as
+The default arities are 14, 16, and 19 through 26. Passing a list such as
 `-- 14 16` replaces the catalog with both gate types at just those
 arities. The generator reuses Akita's
 independent column schedules when available and plans missing ones locally
