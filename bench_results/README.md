@@ -70,8 +70,22 @@ its test SRS in memory for each invocation.
 
 Build once in the shared checkout. The examples use the manifest directory
 recorded at build time to locate the schedule file. From `bench_results`,
-submit one task per thread count and circuit size. Adjust memory, time,
-partition and account for your site.
+submit the full in-memory sweep and CSV collection as one job.
+
+```bash
+sbatch hp.sbatch
+```
+
+The job requests one node, one task, 64 CPUs, 256 GiB and six hours on
+`standard`. You can disconnect after Slurm returns the job ID. Output goes
+to `hp-<jobid>.log` in the submission directory. If the job hits the time
+limit, resubmit the same command to resume. Run `./hp.sh collect` manually
+to collect partial results after a timeout.
+
+### Alternative job arrays
+
+To submit one task per thread count and circuit size, use the following
+commands. Adjust memory, time, partition and account for your site.
 
 ```bash
 for t in 8 16 32 64; do
